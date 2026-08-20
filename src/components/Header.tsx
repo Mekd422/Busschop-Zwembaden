@@ -7,6 +7,7 @@ import { Phone, ArrowRight, Menu, X } from "lucide-react";
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigationColor = isScrolled ? "text-brand-dark/70" : "text-white/80";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,57 +31,51 @@ export default function Header() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          {/* Logo */}
           <a href="#" className="flex-shrink-0 group">
-            <Logo className="transition-transform duration-500 group-hover:scale-[1.02]" />
+            <Logo light={!isScrolled} className="transition-transform duration-500 group-hover:scale-[1.02]" />
           </a>
 
-          {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-8 xl:gap-10">
             <a
               href="#diensten"
-              className="text-xs uppercase tracking-widest text-brand-dark/70 hover:text-brand-dark transition-colors duration-300 font-medium"
+              className={`text-xs uppercase tracking-widest ${navigationColor} hover:text-brand-accent transition-colors duration-300 font-medium`}
             >
               Expertise
             </a>
             <a
               href="#vakmanschap"
-              className="text-xs uppercase tracking-widest text-brand-dark/70 hover:text-brand-dark transition-colors duration-300 font-medium"
+              className={`text-xs uppercase tracking-widest ${navigationColor} hover:text-brand-accent transition-colors duration-300 font-medium`}
             >
               Vakmanschap
             </a>
             <a
               href="#projecten"
-              className="text-xs uppercase tracking-widest text-brand-dark/70 hover:text-brand-dark transition-colors duration-300 font-medium"
+              className={`text-xs uppercase tracking-widest ${navigationColor} hover:text-brand-accent transition-colors duration-300 font-medium`}
             >
               Inspiratie
             </a>
             <a
               href="#contact"
-              className="text-xs uppercase tracking-widest text-brand-dark/70 hover:text-brand-dark transition-colors duration-300 font-medium"
+              className={`text-xs uppercase tracking-widest ${navigationColor} hover:text-brand-accent transition-colors duration-300 font-medium`}
             >
               Contact
             </a>
           </nav>
 
-          {/* Right Action Menu */}
           <div className="hidden lg:flex items-center gap-6">
-            {/* Language Switcher Placeholder */}
             <div className="flex items-center gap-2 border-r border-brand-dark/10 pr-6 mr-1">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-brand-dark cursor-pointer">NL</span>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-brand-dark/30 hover:text-brand-dark/60 cursor-pointer transition-colors duration-300">EN</span>
+              <span className={`text-[10px] uppercase font-bold tracking-wider ${isScrolled ? "text-brand-dark" : "text-white"} cursor-pointer`}>NL</span>
+              <span className={`text-[10px] uppercase font-bold tracking-wider ${isScrolled ? "text-brand-dark/30" : "text-white/40"} hover:text-brand-accent cursor-pointer transition-colors duration-300`}>EN</span>
             </div>
 
-            {/* Phone Icon Link */}
             <a
               href="tel:+3293438457"
-              className="flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-dark hover:text-brand-accent transition-colors duration-300"
+              className={`flex items-center gap-2 text-xs font-semibold tracking-wider ${isScrolled ? "text-brand-dark" : "text-white"} hover:text-brand-accent transition-colors duration-300`}
             >
               <Phone size={14} className="text-brand-accent" />
               <span>09 343 84 57</span>
             </a>
 
-            {/* CTA Button */}
             <a
               href="#contact"
               className="relative overflow-hidden group bg-brand-teal text-white text-[10px] uppercase tracking-[0.2em] font-semibold px-6 py-3.5 border border-brand-teal hover:border-brand-accent transition-colors duration-500"
@@ -93,10 +88,9 @@ export default function Header() {
             </a>
           </div>
 
-          {/* Mobile Menu Icon */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-brand-dark focus:outline-none"
+            className={`lg:hidden p-2 ${isScrolled ? "text-brand-dark" : "text-white"} focus:outline-none`}
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -104,7 +98,6 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
       <div
         className={`fixed inset-0 z-40 bg-brand-dark transition-all duration-500 flex flex-col justify-between p-8 pt-28 ${
           isMobileMenuOpen
@@ -144,7 +137,6 @@ export default function Header() {
         </div>
 
         <div className="flex flex-col items-center gap-6 mb-8">
-          {/* Mobile Phone CTA */}
           <a
             href="tel:+3293438457"
             className="flex items-center gap-3 text-white hover:text-brand-accent transition-colors duration-300"
@@ -153,7 +145,6 @@ export default function Header() {
             <span className="text-sm font-semibold tracking-wider">09 343 84 57</span>
           </a>
 
-          {/* Mobile Offer CTA */}
           <a
             href="#contact"
             onClick={() => setIsMobileMenuOpen(false)}

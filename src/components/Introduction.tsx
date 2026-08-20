@@ -1,71 +1,60 @@
 import React from "react";
+import Reveal from "./Reveal";
 
 export default function Introduction() {
   return (
-    <section className="py-20 md:py-32 bg-bg-cream relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-          
-          {/* Left Column: Typography Content */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            <span className="text-[10px] text-brand-accent tracking-[0.35em] uppercase font-bold mb-4 block">
-              Architectural Concept
-            </span>
-            
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif-editorial leading-tight text-brand-dark mb-8">
-              Waar architectuur, techniek en vakmanschap samenkomen.
-            </h2>
-            
-            <div className="space-y-6 text-brand-dark/80 font-light leading-relaxed text-sm md:text-base">
-              <p>
-                Een zwembad is niet zomaar een toevoeging aan uw tuin. Het is een verlengstuk van uw woning, een element dat in perfecte harmonie moet zijn met de omringende architectuur en natuur. Bij Busschop Zwembaden ontwerpen en realiseren we zwembaden die vanzelfsprekend deel worden van uw leefomgeving.
-              </p>
-              <p className="border-l-2 border-brand-accent pl-6 italic text-brand-dark font-normal">
-                \"We vertrekken niet vanuit standaardoplossingen, maar vanuit de specifieke karakteristieken van uw terrein en uw persoonlijke wensen. Elk detail telt.\"
-              </p>
-              <p>
-                Met onze jarenlange technische expertise in complexe bouwchemie en moderne filtratie, garanderen wij een zwembad dat niet alleen visueel imponeert, maar ook technisch feilloos en energiezuinig functioneert. Zo kunt u zorgeloos genieten van uw zwembaddroom.
-              </p>
-            </div>
-            
-            {/* Quick Metrics */}
-            <div className="grid grid-cols-3 gap-6 mt-12 pt-10 border-t border-brand-dark/5">
-              <div>
-                <div className="text-3xl md:text-4xl font-serif-editorial text-brand-accent">15+</div>
-                <div className="text-[10px] text-brand-dark/50 tracking-wider uppercase mt-1">Jaar Ervaring</div>
-              </div>
-              <div>
-                <div className="text-3xl md:text-4xl font-serif-editorial text-brand-accent">100%</div>
-                <div className="text-[10px] text-brand-dark/50 tracking-wider uppercase mt-1">Maatwerk</div>
-              </div>
-              <div>
-                <div className="text-3xl md:text-4xl font-serif-editorial text-brand-accent">A+</div>
-                <div className="text-[10px] text-brand-dark/50 tracking-wider uppercase mt-1">Energieklasse</div>
+    <section className="relative overflow-hidden bg-white py-20 md:py-28 lg:py-36">
+      <div className="mx-auto max-w-7xl px-6 md:px-12">
+        <Reveal className="reveal-from-left relative z-10 max-w-5xl">
+          <span className="text-reveal mb-5 block text-[10px] font-bold uppercase tracking-[0.35em] text-brand-accent">
+            Busschop Zwembaden
+          </span>
+          <h2 className="text-reveal text-reveal-delay-1 max-w-4xl font-serif-editorial text-5xl leading-[0.92] text-brand-teal sm:text-6xl md:text-8xl lg:text-[7.4rem]">
+            Ruimte om
+            <br />
+            <span className="text-reveal text-reveal-delay-2 ml-[12%] italic text-brand-accent">te vertragen.</span>
+          </h2>
+        </Reveal>
+
+        <div className="relative mt-14 min-h-0 md:mt-20 lg:min-h-[650px]">
+          <Reveal className="reveal-from-right relative z-10 ml-auto w-full md:w-[82%]" delay={150}>
+            <div className="group relative aspect-[16/10] overflow-hidden bg-brand-dark">
+              <img
+                src="/images/new_pool.jpg"
+                alt="Modern maatwerkzwembad in een natuurlijke omgeving"
+                className="h-full w-full object-cover transition-transform duration-[1600ms] group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/55 via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 flex items-center gap-3 text-[10px] uppercase tracking-[0.25em] text-white/80 md:bottom-8 md:left-8">
+                <span className="h-px w-8 bg-brand-accent" />
+                Ontwerp in harmonie
               </div>
             </div>
-          </div>
-          
-          {/* Right Column: Premium Imagery Frame (inspired by Pinterest visual layouts) */}
-          <div className="lg:col-span-5 relative mt-8 lg:mt-0">
-            {/* Decorative architectural border frame */}
-            <div className="absolute -top-4 -left-4 w-2/3 h-2/3 border-t border-l border-brand-accent/20 pointer-events-none hidden sm:block" />
-            <div className="absolute -bottom-4 -right-4 w-2/3 h-2/3 border-b border-r border-brand-accent/20 pointer-events-none hidden sm:block" />
-            
-            {/* Main Image */}
-            <div className="relative overflow-hidden group shadow-2xl bg-brand-dark aspect-[4/5] sm:aspect-square md:aspect-[4/5]">
+          </Reveal>
+
+          <Reveal className="reveal-from-right relative z-20 mt-5 w-full md:absolute md:bottom-0 md:left-[8%] md:mt-0 md:w-[34%]" delay={280}>
+            <div className="group relative aspect-[4/5] overflow-hidden bg-brand-dark shadow-2xl">
               <img
                 src="/images/pool_detail.jpg"
-                alt="Luxury swimming pool detail"
-                className="object-cover w-full h-full transition-transform duration-1000 group-hover:scale-105"
+                alt="Licht dat beweegt over helder zwembadwater"
+                className="h-full w-full object-cover transition-transform duration-[1600ms] group-hover:scale-105"
               />
-              {/* Glass subtle tag */}
-              <div className="absolute bottom-6 left-6 right-6 glass-header p-4 flex items-center justify-between text-xs tracking-wider uppercase text-brand-dark">
-                <span>Details en Materialen</span>
-                <span className="text-brand-accent">01 // 05</span>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-dark/80 to-transparent p-6 pt-20 text-white">
+                <p className="font-serif-editorial text-2xl italic">Elk detail telt.</p>
+                <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-white/60">Materialen & licht</p>
               </div>
             </div>
-          </div>
-          
+          </Reveal>
+
+          <Reveal className="reveal-from-left mt-8 max-w-md md:absolute md:bottom-10 md:right-0 md:mt-0 md:max-w-[29%]" delay={400}>
+            <p className="text-sm font-light leading-relaxed text-brand-dark/65">
+              Een zwembad wordt pas bijzonder wanneer het vanzelfsprekend deel wordt van uw leefomgeving. Wij ontwerpen elk project vanuit uw architectuur, uw terrein en uw manier van leven.
+            </p>
+            <a href="#diensten" className="mt-7 inline-flex items-center gap-3 border-b border-brand-accent pb-2 text-[10px] font-bold uppercase tracking-[0.25em] text-brand-teal transition-colors hover:text-brand-accent">
+              Ontdek onze aanpak
+              <span aria-hidden="true">-&gt;</span>
+            </a>
+          </Reveal>
         </div>
       </div>
     </section>

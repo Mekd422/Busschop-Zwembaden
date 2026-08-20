@@ -14,7 +14,6 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 items-start mb-16">
           
-          {/* Logo & Pitch column */}
           <div className="lg:col-span-5 flex flex-col items-start gap-6">
             <Logo light={true} className="items-start" />
             <p className="text-xs text-white/40 max-w-sm font-light leading-relaxed mt-4">
@@ -22,7 +21,6 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Quick Links Column */}
           <div className="lg:col-span-3">
             <h4 className="text-[10px] text-white tracking-[0.25em] uppercase font-bold mb-6">Expertise</h4>
             <ul className="space-y-3 text-xs font-light">
@@ -49,7 +47,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Company Details Column */}
           <div className="lg:col-span-4 flex flex-col justify-between h-full">
             <div>
               <h4 className="text-[10px] text-white tracking-[0.25em] uppercase font-bold mb-6">Informatie</h4>
@@ -63,7 +60,6 @@ export default function Footer() {
               </p>
             </div>
 
-            {/* Social handles */}
             <div className="flex items-center gap-4 mt-6">
               <a
                 href="https://www.facebook.com/Busschop-Zwembaden-281245242279147"
@@ -81,7 +77,6 @@ export default function Footer() {
 
         </div>
 
-        {/* Footer Base */}
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6 text-[10px] tracking-wider uppercase font-mono text-white/30">
           <div>
             <span>© {new Date().getFullYear()} Busschop Zwembaden. Alle rechten voorbehouden.</span>
@@ -100,7 +95,6 @@ export default function Footer() {
             </span>
           </div>
 
-          {/* Scroll back to top */}
           <button
             onClick={scrollToTop}
             className="flex items-center gap-2 text-white/40 hover:text-white transition-colors duration-300 focus:outline-none cursor-pointer"

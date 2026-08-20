@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowUpRight, Zap, Shield, Waves, Hammer } from "lucide-react";
+import Reveal from "./Reveal";
 
 const services = [
   {
@@ -39,12 +40,10 @@ const services = [
 export default function Services() {
   return (
     <section id="diensten" className="py-20 md:py-32 bg-white relative">
-      {/* Background visual detail */}
       <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-[#f5f1ea]/30 rounded-bl-[120px] -z-10 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         
-        {/* Header Block */}
         <div className="max-w-3xl mb-16 md:mb-24">
           <span className="text-[10px] text-brand-accent tracking-[0.35em] uppercase font-bold mb-4 block">
             Onze Expertise
@@ -57,25 +56,21 @@ export default function Services() {
           </p>
         </div>
 
-        {/* Grid Cards Container */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service, index) => {
             const IconComponent = service.icon;
             return (
+              <Reveal key={service.id} delay={index * 100}>
               <div
-                key={service.id}
                 className="group relative flex flex-col justify-between overflow-hidden bg-bg-cream aspect-[3/4] p-8 border border-brand-dark/5 hover:border-brand-accent/30 transition-all duration-700 hover:shadow-xl"
               >
-                {/* Background Image on Hover */}
                 <div
                   className="absolute inset-0 z-0 bg-cover bg-center transition-all duration-1000 transform scale-100 group-hover:scale-105 opacity-0 group-hover:opacity-100"
                   style={{ backgroundImage: `url('${service.image}')` }}
                 />
                 
-                {/* Visual overlay gradient for hover text contrast */}
                 <div className="absolute inset-0 z-10 bg-gradient-to-t from-brand-dark/95 via-brand-dark/70 to-brand-dark/30 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
 
-                {/* Card Icon & Corner Arrow */}
                 <div className="relative z-20 flex justify-between items-start">
                   <div className="p-3 bg-white text-brand-teal group-hover:bg-brand-accent group-hover:text-white transition-colors duration-500 rounded-none shadow-sm">
                     <IconComponent size={20} />
@@ -85,7 +80,6 @@ export default function Services() {
                   </div>
                 </div>
 
-                {/* Card Details */}
                 <div className="relative z-20 mt-20">
                   <span className="text-[10px] text-brand-accent tracking-[0.2em] uppercase font-bold mb-2 block">
                     {`0${index + 1} / ${service.dutchTitle}`}
@@ -100,6 +94,7 @@ export default function Services() {
                   </p>
                 </div>
               </div>
+              </Reveal>
             );
           })}
         </div>

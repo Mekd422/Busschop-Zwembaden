@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
+import Reveal from "./Reveal";
 
 export default function ContactCTA() {
   const [formState, setFormState] = useState({
@@ -40,7 +41,6 @@ export default function ContactCTA() {
 
   return (
     <section id="contact" className="py-20 md:py-32 bg-brand-dark text-white relative overflow-hidden">
-      {/* Decorative background grid elements */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-5">
         <div className="max-w-7xl mx-auto h-full w-full px-12 border-x border-white flex justify-between">
           <div className="w-px h-full bg-white" />
@@ -52,8 +52,7 @@ export default function ContactCTA() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-stretch">
           
-          {/* Left Column: Contact details */}
-          <div className="lg:col-span-5 flex flex-col justify-between">
+          <Reveal className="lg:col-span-5 flex flex-col justify-between">
             <div>
               <span className="text-[10px] text-brand-accent tracking-[0.35em] uppercase font-bold mb-4 block">
                 Contact & Advies
@@ -67,7 +66,6 @@ export default function ContactCTA() {
                 Heeft u concrete plannen of wenst u deskundig advies over nieuwbouw, renovatie of zwembadfolies? Neem vrijblijvend contact op.
               </p>
 
-              {/* Direct Links cards */}
               <div className="space-y-6">
                 
                 <a
@@ -115,14 +113,12 @@ export default function ContactCTA() {
               </div>
             </div>
 
-            {/* BTW Detail info */}
             <div className="mt-12 pt-8 border-t border-white/5 text-[10px] text-white/40 font-mono tracking-widest hidden lg:block">
               BTW BE 0772.794.347
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right Column: Submission Form container */}
-          <div className="lg:col-span-7 bg-white/[0.02] border border-white/5 p-8 sm:p-12 relative flex flex-col justify-center">
+          <Reveal className="lg:col-span-7 bg-white/[0.02] border border-white/5 p-8 sm:p-12 relative flex flex-col justify-center" delay={150}>
             {status === "success" ? (
               <div className="text-center py-10 space-y-4 animate-fade-in">
                 <div className="inline-flex items-center justify-center p-4 bg-brand-accent text-white rounded-full mb-2">
@@ -144,7 +140,6 @@ export default function ContactCTA() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {/* Name field */}
                   <div className="space-y-2">
                     <label className="text-[10px] uppercase tracking-widest text-white/40 font-bold">
                       Uw Naam
@@ -160,7 +155,6 @@ export default function ContactCTA() {
                     />
                   </div>
 
-                  {/* Phone field */}
                   <div className="space-y-2">
                     <label className="text-[10px] uppercase tracking-widest text-white/40 font-bold">
                       Telefoonnummer
@@ -177,7 +171,6 @@ export default function ContactCTA() {
                   </div>
                 </div>
 
-                {/* Email field */}
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest text-white/40 font-bold">
                     E-mailadres
@@ -193,7 +186,6 @@ export default function ContactCTA() {
                   />
                 </div>
 
-                {/* Project Type field */}
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest text-white/40 font-bold">
                     Type Project
@@ -211,7 +203,6 @@ export default function ContactCTA() {
                   </select>
                 </div>
 
-                {/* Message field */}
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest text-white/40 font-bold">
                     Beschrijf uw project
@@ -227,7 +218,6 @@ export default function ContactCTA() {
                   />
                 </div>
 
-                {/* Submit button */}
                 <button
                   type="submit"
                   disabled={status === "submitting"}
@@ -244,7 +234,7 @@ export default function ContactCTA() {
                 </button>
               </form>
             )}
-          </div>
+          </Reveal>
 
         </div>
       </div>

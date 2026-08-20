@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ChevronDown, Sparkles, MessagesSquare, ShieldCheck, Award } from "lucide-react";
+import Reveal from "./Reveal";
 
 const valuePillars = [
   {
@@ -42,8 +43,7 @@ export default function WhyBusschop() {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           
-          {/* Left Column: Sticky Title & Text */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
+          <Reveal className="lg:col-span-5 lg:sticky lg:top-28">
             <span className="text-[10px] text-brand-accent tracking-[0.35em] uppercase font-bold mb-4 block">
               Waarom Busschop
             </span>
@@ -54,17 +54,15 @@ export default function WhyBusschop() {
               Onze focus ligt op absolute perfectie in afwerking en een service die uw verwachtingen overtreft. Ontdek de pijlers van onze werking.
             </p>
             
-            {/* Visual architectural outline detail */}
             <div className="border border-brand-dark/5 p-6 bg-white/40 hidden lg:block">
               <span className="text-[9px] font-mono text-brand-accent tracking-widest block mb-2">BUSSCHOP STANDARD</span>
               <p className="text-xs text-brand-dark/60 font-light leading-relaxed">
                 Elk project voldoet aan de strengste Belgische kwaliteits- en veiligheidsnormen voor zwembadconstructies.
               </p>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right Column: Interactive Accordion Lists */}
-          <div className="lg:col-span-7 space-y-4">
+          <Reveal className="lg:col-span-7 space-y-4" delay={150}>
             {valuePillars.map((pillar) => {
               const Icon = pillar.icon;
               const isOpen = activeTab === pillar.id;
@@ -78,7 +76,6 @@ export default function WhyBusschop() {
                       : "border-brand-dark/5 hover:border-brand-dark/10"
                   }`}
                 >
-                  {/* Header Button */}
                   <button
                     onClick={() => setActiveTab(isOpen ? "" : pillar.id)}
                     className="w-full flex items-center justify-between p-6 sm:p-8 text-left focus:outline-none"
@@ -109,7 +106,6 @@ export default function WhyBusschop() {
                     />
                   </button>
 
-                  {/* Body Content with smooth height transition */}
                   <div
                     className={`transition-all duration-500 ease-in-out ${
                       isOpen
@@ -124,7 +120,7 @@ export default function WhyBusschop() {
                 </div>
               );
             })}
-          </div>
+          </Reveal>
 
         </div>
       </div>
